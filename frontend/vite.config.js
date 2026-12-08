@@ -8,7 +8,7 @@ export default defineConfig({
     proxy: {
       "/api": {
         // target: "http://localhost:5000",
-        target: "https://ladder-backend.onrender.com",
+        target: "https://cf-ladder-api.onrender.com",
         changeOrigin: true,
         secure: false,
       },
