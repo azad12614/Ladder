@@ -1,0 +1,71 @@
+/* src/pages/Leaderboard.css */
+.leaderboard-container {
+  width: min(1100px, 94vw);
+  margin: 5rem auto 2rem;
+}
+
+.leaderboard-container h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.leaderboard-note,
+.leaderboard-error {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-error {
+  background: var(--danger-bg);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.leaderboard-scroll {
+  overflow-x: auto;
+  background: var(--bg-alt);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.leaderboard-table thead th {
+  background: var(--glassmorphism-bg);
+  position: sticky;
+  top: 0;
+}
+
+.leaderboard-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.leaderboard-table th.sortable:hover,
+.leaderboard-table tbody tr:hover {
+  background: var(--hover-bg);
+}
+
+.leaderboard-table a {
+  color: var(--primary);
+}
+
+/* Some members use a long bio as their first name. Keep the table in view. */
+.leaderboard-table td:nth-child(3) {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

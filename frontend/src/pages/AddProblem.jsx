@@ -43,7 +43,7 @@ const AddProblem = () => {
         Level: "",
         Knowledge: "",
       });
-    } catch (err) {
+    } catch {
       setMessage("❌ Failed to add problem.");
     }
   };

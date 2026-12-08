@@ -9,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const problemRoutes = require("./routes/problemRoutes");
 const userRoutes = require("./routes/userRoutes");
 const adminStatsRoutes = require("./routes/adminStatsRoutes");
+const leaderboardRoutes = require("./routes/leaderboardRoutes");
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.use("/api/admin", authRoutes);
 app.use("/api/problems", problemRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/admin", adminStatsRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
 
 // 🌐 Connect to MongoDB and then start server
 connectDB().then(() => {

@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 import AddProblem from "./pages/AddProblem";
 import AdminDashboard from "./pages/AdminDashboard";
 import Home from "./pages/Home";
+import Leaderboard from "./pages/Leaderboard";
 import Login from "./pages/Login";
 import ManageAdmin from "./pages/ManageAdmin";
 import ManageProblem from "./pages/ManageProblem";
@@ -33,6 +34,7 @@ const App = () => {
           <Route path="/manage-admins" element={<ManageAdmin />} />
           <Route path="/manage-problems" element={<ManageProblem />} />
           <Route path="/view-problems" element={<ProblemList />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/add-problem" element={<AddProblem />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,0 +1,47 @@
+# Render Blueprint: the API (web service) and the UI (static site). Render reads this file from the repo root.
+# "sync: false" values are typed into the Render dashboard, never stored here.
+services:
+  - type: web
+    name: cf-ladder-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: NODE_ENV
+        value: production
+      # Render creates a random value once. It does not change on later deploys.
+      - key: JWT_SECRET
+        generateValue: true
+      # MongoDB Atlas connection string. The app uses the "Ladder" database.
+      - key: DB_URL
+        sync: false
+      # OTP emails. Optional while OTP_RECOVERY_ENABLED is false in the UI.
+      - key: RESEND_API_KEY
+        sync: false
+      # Sender for OTP emails. Must be a domain verified in Resend.
+      - key: EMAIL_FROM
+        sync: false
+
+  - type: web
+    name: cf-ladder
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      # Built into the pages, so rebuild after changing it.
+      - key: VITE_API_BASE_URL
+        value: https://cf-ladder-api.onrender.com
+    routes:
+      # Send every path to the app so /leaderboard and other routes work on refresh.
+      - type: rewrite
+        source: /*
+        destination: /index.html

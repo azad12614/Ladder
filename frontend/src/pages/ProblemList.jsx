@@ -158,7 +158,7 @@ const ProblemList = () => {
       } else {
         setError("Invalid Codeforces handle.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to fetch submissions.");
     }
 

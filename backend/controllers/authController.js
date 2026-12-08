@@ -79,7 +79,7 @@ const registerAdmin = async (req, res) => {
 
     try {
       await newAdmin.save();
-      console.log("✅ New admin saved:", newAdmin); // 🧠 debug
+      console.log("✅ New admin saved:", newAdmin.username);
     } catch (saveErr) {
       console.error("❌ Error saving admin:", saveErr); // 🧠 debug
     }
@@ -109,9 +109,7 @@ const recoverPassword = async (req, res) => {
       `<p>Your OTP for password recovery is: <strong>${otp}</strong></p>`
     );
 
-    return res
-      .status(403)
-      .json({ message: "OTP system not working.Resend in not working." });
+    return res.status(200).json({ message: "OTP sent to your email." });
   } catch (err) {
     console.error("Forgot password error:", err);
     return res.status(500).json({ message: "Server error." });
@@ -131,7 +129,12 @@ const verifyOtp = (req, res) => {
 };
 
 const updatePassword = async (req, res) => {
-  const { email, newPassword } = req.body;
+  const { email, otp, newPassword } = req.body;
+
+  // Without a valid OTP anyone could reset any admin's password.
+  if (!verifyOTP(email, otp)) {
+    return res.status(400).json({ message: "Invalid or expired OTP." });
+  }
 
   try {
     const admin = await Admin.findOne({ email });
