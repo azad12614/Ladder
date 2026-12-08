@@ -8,6 +8,14 @@ This project is developed and maintained by **Abdullah Al Azad** as a solo full-
 
 ---
 
+## 📸 Screenshots
+
+| Leaderboard | Admin dashboard | Manage problems | Manage admins |
+|---|---|---|---|
+| ![Leaderboard page](screenshots/leaderboard.jpg) | ![Admin dashboard](screenshots/dashboard.jpg) | ![Manage problems page](screenshots/manage-problems.jpg) | ![Manage admins page with a pending request](screenshots/manage-admins.jpg) |
+
+---
+
 ## 🎯 Key Features
 
 - 📊 **Track Your Progress**  
