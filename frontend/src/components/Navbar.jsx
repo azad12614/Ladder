@@ -67,6 +67,11 @@ const Navbar = () => {
               </Link>
             </li>
             <li>
+              <Link to="/leaderboard" onClick={toggleMenu}>
+                Leaderboard
+              </Link>
+            </li>
+            <li>
               <Link to="/manage-problems" onClick={toggleMenu}>
                 Manage Problems
               </Link>
@@ -99,6 +104,11 @@ const Navbar = () => {
             <li>
               <Link to="/view-problems" onClick={toggleMenu}>
                 View Problems
+              </Link>
+            </li>
+            <li>
+              <Link to="/leaderboard" onClick={toggleMenu}>
+                Leaderboard
               </Link>
             </li>
             <li>
