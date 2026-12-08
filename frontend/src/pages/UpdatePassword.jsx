@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
+import { OTP_RECOVERY_ENABLED } from "../config/features";
 import "./UpdatePassword.css";
 
 const UpdatePassword = () => {
@@ -34,6 +36,21 @@ const UpdatePassword = () => {
     }
   };
 
+  if (!OTP_RECOVERY_ENABLED) {
+    return (
+      <div className="update-password-page">
+        <div className="update-password-card">
+          <h2>Update Password</h2>
+          <p>
+            Email OTP recovery is turned off for now. Ask the main admin to
+            reset your password.
+          </p>
+          <Link to="/login">Back to login</Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="update-password-page">
       <div className="update-password-card">
@@ -47,14 +64,14 @@ const UpdatePassword = () => {
             onChange={handleChange}
             required
           />
-          {/* <input
+          <input
             type="text"
             name="otp"
             placeholder="OTP"
             value={form.otp}
             onChange={handleChange}
             required
-          /> */}
+          />
           <input
             type="password"
             name="newPassword"

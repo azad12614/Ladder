@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { OTP_RECOVERY_ENABLED } from "../config/features";
 import Button from "../components/Button";
 import "./Login.css";
 
@@ -56,7 +57,13 @@ const Login = () => {
           Don’t have an account? <Link to="/register">Register</Link>
         </p>
         <p className="hint">
-          Forgot password? <Link to="/recover">Recover</Link>
+          {OTP_RECOVERY_ENABLED ? (
+            <>
+              Forgot password? <Link to="/recover">Recover</Link>
+            </>
+          ) : (
+            "Forgot your password? Ask the main admin to reset it."
+          )}
         </p>
       </form>
     </div>

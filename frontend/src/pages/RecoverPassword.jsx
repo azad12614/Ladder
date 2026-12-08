@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
+import { OTP_RECOVERY_ENABLED } from "../config/features";
 import "./RecoverPassword.css";
 
 const RecoverPassword = () => {
@@ -28,6 +30,21 @@ const RecoverPassword = () => {
       setError(err.response?.data?.message || "Something went wrong.");
     }
   };
+
+  if (!OTP_RECOVERY_ENABLED) {
+    return (
+      <div className="recover-password-page">
+        <div className="recover-password-card">
+          <h2>Recover Password</h2>
+          <p>
+            Email OTP recovery is turned off for now. Ask the main admin to
+            reset your password.
+          </p>
+          <Link to="/login">Back to login</Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="recover-password-page">
