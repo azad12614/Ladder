@@ -1,7 +1,6 @@
 // src/pages/Register.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import Button from "../components/Button";
 import "./Register.css";
 
@@ -28,13 +27,22 @@ const Register = () => {
     setError("");
 
     try {
-      await axios.post(`${BASE_URL}/api/admin/register`, form);
+      const res = await fetch(`${BASE_URL}/api/admin/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        setError(errData.message || "Registration failed");
+        return;
+      }
       alert(
         "✅ Registration successful! Awaiting approval from the main admin."
       );
       navigate("/login");
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed");
+      setError(err.message || "Registration failed");
     }
   };
 

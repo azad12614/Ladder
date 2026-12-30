@@ -1,7 +1,6 @@
 // src/pages/MAnageProblem
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import ProblemCard from "../components/ProblemCard";
 import "./ManageProblem.css";
@@ -21,8 +20,10 @@ const ManageProblem = () => {
 
   const fetchProblems = async () => {
     try {
-      const res = await axios.get(`${BASE_URL}/api/problems/${rating}`);
-      setProblems(res.data);
+      const res = await fetch(`${BASE_URL}/api/problems/${rating}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      setProblems(data);
     } catch (err) {
       console.error("Error fetching problems:", err);
     }
@@ -30,7 +31,8 @@ const ManageProblem = () => {
 
   const handleRequestDelete = async (problemId) => {
     try {
-      await axios.delete(`${BASE_URL}/api/problems/${rating}/${problemId}`, {
+      await fetch(`${BASE_URL}/api/problems/${rating}/${problemId}`, {
+        method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
       fetchProblems(); // refresh after request
@@ -41,12 +43,10 @@ const ManageProblem = () => {
 
   const handleApproveDelete = async (id) => {
     try {
-      await axios.delete(
-        `${BASE_URL}/api/problems/approve-delete/${rating}/${id}`,
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+      await fetch(`${BASE_URL}/api/problems/approve-delete/${rating}/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
       fetchProblems();
     } catch (err) {
       console.error("Error approving delete:", err);
@@ -55,13 +55,14 @@ const ManageProblem = () => {
 
   const handleDenyDelete = async (id) => {
     try {
-      await axios.patch(
-        `${BASE_URL}/api/problems/deny-delete/${rating}/${id}`,
-        {},
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
+      await fetch(`${BASE_URL}/api/problems/deny-delete/${rating}/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({}),
+      });
       fetchProblems();
     } catch (err) {
       console.error("Error denying delete:", err);
@@ -70,7 +71,8 @@ const ManageProblem = () => {
 
   const handleHardDelete = async (id) => {
     try {
-      await axios.delete(`${BASE_URL}/api/problems/${rating}/${id}`, {
+      await fetch(`${BASE_URL}/api/problems/${rating}/${id}`, {
+        method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
       fetchProblems();

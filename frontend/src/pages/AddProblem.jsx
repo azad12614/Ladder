@@ -1,6 +1,5 @@
 // src/pages/AddProblem.jsx
 import { useState } from "react";
-import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import "./AddProblem.css";
 
@@ -31,8 +30,13 @@ const AddProblem = () => {
     const payload = { ...form, addedBy: admin.username };
 
     try {
-      await axios.post(`${BASE_URL}/api/problems/${form.Rating}`, payload, {
-        headers: { Authorization: `Bearer ${token}` },
+      await fetch(`${BASE_URL}/api/problems/${form.Rating}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
       });
       setMessage("✅ Problem added successfully!");
       setForm({

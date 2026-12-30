@@ -1,6 +1,6 @@
 // controllers/authController.js
 const Admin = require("../models/Admin");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const sendEmail = require("../utils/sendEmail"); // adjust path if needed
 const { generateOTP, storeOTP, verifyOTP } = require("../utils/otpUtils");

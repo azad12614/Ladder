@@ -1,7 +1,6 @@
 // src/pages/UpdatePassword.jsx
 
 import React, { useState } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
 import { OTP_RECOVERY_ENABLED } from "../config/features";
 import "./UpdatePassword.css";
@@ -26,13 +25,20 @@ const UpdatePassword = () => {
     setError("");
 
     try {
-      const res = await axios.post(
-        `${BASE_URL}/api/admin/update-password`,
-        form
-      );
-      setMessage(res.data.message);
+      const res = await fetch(`${BASE_URL}/api/admin/update-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        setError(errData.message || "Something went wrong.");
+        return;
+      }
+      const data = await res.json();
+      setMessage(data.message);
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong.");
+      setError(err.message || "Something went wrong.");
     }
   };
 

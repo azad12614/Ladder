@@ -27,7 +27,7 @@ const Login = () => {
         setError(res.msg || "Login failed.");
       }
     } catch (err) {
-      setError(err.response?.data?.msg || "Login error");
+      setError(err.message || "Login error");
     }
   };
 

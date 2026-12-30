@@ -1,6 +1,5 @@
 // src/pages/ManageAdmin.jsx
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 import Button from "../components/Button";
 import "./ManageAdmin.css";
@@ -14,13 +13,17 @@ const ManageAdmin = () => {
       ? "http://localhost:5000"
       : import.meta.env.VITE_API_BASE_URL;
 
-  const fetchAdmins = () => {
-    axios
-      .get(`${BASE_URL}/api/admin/all`, {
+  const fetchAdmins = async () => {
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/all`, {
         headers: { Authorization: `Bearer ${token}` },
-      })
-      .then((res) => setAdminList(res.data))
-      .catch(console.error);
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      setAdminList(data);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   useEffect(() => {
@@ -30,31 +33,34 @@ const ManageAdmin = () => {
   }, [admin, token]);
 
   const approve = async (id) => {
-    await axios.patch(
-      `${BASE_URL}/api/admin/approve-admin/${id}`,
-      {},
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
+    await fetch(`${BASE_URL}/api/admin/approve-admin/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({}),
+    });
     fetchAdmins();
   };
 
   const deny = async (id) => {
-    await axios.delete(`${BASE_URL}/api/admin/deny/${id}`, {
+    await fetch(`${BASE_URL}/api/admin/deny/${id}`, {
+      method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
     fetchAdmins();
   };
 
   const revoke = async (id) => {
-    await axios.post(
-      `${BASE_URL}/api/admin/revoke/${id}`,
-      {},
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
+    await fetch(`${BASE_URL}/api/admin/revoke/${id}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({}),
+    });
     fetchAdmins();
   };
 

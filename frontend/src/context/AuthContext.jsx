@@ -1,7 +1,6 @@
 // src/context/AuthContext.jsx
 import { createContext, useContext, useState } from "react";
 import { jwtDecode } from "jwt-decode";
-import axios from "axios";
 
 const AuthContext = createContext();
 
@@ -22,11 +21,19 @@ export const AuthProvider = ({ children }) => {
 
   const login = async ({ email, password }) => {
     try {
-      const res = await axios.post(`${BASE_URL}/api/admin/login`, {
-        email,
-        password,
+      const res = await fetch(`${BASE_URL}/api/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
       });
-      const { token } = res.data;
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        return {
+          success: false,
+          message: errData.message || "Login failed",
+        };
+      }
+      const { token } = await res.json();
 
       const decoded = jwtDecode(token);
       setAdmin(decoded); // Now admin.role will exist
@@ -39,7 +46,7 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       return {
         success: false,
-        message: err.response?.data?.message || "Login failed",
+        message: err.message || "Login failed",
       };
     }
   };

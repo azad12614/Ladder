@@ -10,8 +10,8 @@ This project is developed and maintained by **Abdullah Al Azad** as a solo full-
 
 ## 📸 Screenshots
 
-| Leaderboard | Admin dashboard | Manage problems | Manage admins |
-|---|---|---|---|
+| Leaderboard                                      | Admin dashboard                               | Manage problems                                          | Manage admins                                                               |
+| ------------------------------------------------ | --------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
 | ![Leaderboard page](screenshots/leaderboard.jpg) | ![Admin dashboard](screenshots/dashboard.jpg) | ![Manage problems page](screenshots/manage-problems.jpg) | ![Manage admins page with a pending request](screenshots/manage-admins.jpg) |
 
 ---
@@ -52,7 +52,7 @@ This project is developed and maintained by **Abdullah Al Azad** as a solo full-
 - React (Vite)
 - React Router
 - Raw CSS (custom theming)
-- Axios
+- Native fetch
 
 ### 🔹 Backend
 
@@ -62,7 +62,7 @@ This project is developed and maintained by **Abdullah Al Azad** as a solo full-
 
 ### 🔹 External API
 
-- Codeforces API
+- Codeforces API for Leaderboard (Codeforces member rankings with sorting)
 
 ### 🔹 Hosting
 
@@ -103,7 +103,6 @@ Create a `.env` file in the `backend` folder:
 ```
 DB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/Ladder
 JWT_SECRET=your_jwt_secret_key
-CORS_ORIGIN=http://localhost:5173
 PORT=5000
 ```
 
@@ -116,17 +115,6 @@ npm run dev
 ```
 
 Ensure the backend server is running and the frontend's API_BASE_URL matches it. `API_BASE_URL`.
-
----
-
-## 🧱 Development Phases
-
-- ✅ **PHASE 1 – Project Setup & Base Structure**
-- 🔐 **PHASE 2 – Admin Authentication System**
-- 📚 **PHASE 3 – Problem Management System**
-- 🌐 **PHASE 4 – Public User Interface & Codeforces Integration**
-- **🎨 PHASE 5 – UI Polish, Theming, and Optimization**
-- **📦 PHASE 6 – Final Testing & Documentation**
 
 ---
 

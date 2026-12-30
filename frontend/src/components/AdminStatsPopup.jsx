@@ -1,6 +1,5 @@
 // src/components/AdminStatsPopup.jsx
 import { useEffect, useState } from "react";
-import axios from "axios";
 import "./AdminStatsPopup.css";
 import { useAuth } from "../context/AuthContext";
 
@@ -25,19 +24,21 @@ const AdminStatsPopup = ({ open, onClose }) => {
       setStats(null);
 
       try {
-        const res = await axios.get(`${BASE_URL}/api/admin/stats`, {
+        const res = await fetch(`${BASE_URL}/api/admin/stats`, {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal,
         });
-        setStats(res.data);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          setError(errData.message || "Failed to fetch stats");
+          return;
+        }
+        const data = await res.json();
+        setStats(data);
       } catch (err) {
         console.error("AdminStatsPopup error:", err);
-        if (axios.isCancel(err)) return;
-        if (err.response) {
-          setError(err.response.data?.message || "Failed to fetch stats");
-        } else {
-          setError("Network error");
-        }
+        if (err.name === "AbortError") return;
+        setError(err.message || "Failed to fetch stats");
       } finally {
         setLoading(false);
       }
